@@ -1,0 +1,14 @@
+platforma python
+backend sgu
+urzadzenia arduino
+viki
+skrypty sgu
+label
+zegar
+ohs
+medyczne
+kw
+kt
+konie
+typer
+weszlo
