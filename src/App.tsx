@@ -99,7 +99,7 @@ function App() {
               Tobą na lata.
             </h1>
             <p className="hero__lead">
-              Od 2022 rozwijam produkty w firmie produktowej (frontend/backend/devops),
+              Od 2022 rozwijam oprogramowanie w firmie produktowej (frontend/backend/devops),
               a od tego roku zacząłem uczestniczyć w projektach jako niezależny developer. Zawsze
               stawiam na czysty kod, profesjonalne podejście, automatyzację i transparentną współpracę.
             </p>
@@ -243,8 +243,8 @@ function App() {
           </p>
         </div>
         <div className="cta__actions">
-          <a className="button button--primary" href="mailto:kontakt@myitsoftware.pl">
-            kontakt@myitsoftware.pl
+          <a className="button button--primary" href="mailto:kontakt@myitsoftware.net">
+            kontakt@myitsoftware.net
           </a>
           <a className="button button--ghost" href="https://www.linkedin.com/in/damian-le%C5%9Bniok-477b5a232/" target="_blank" rel="noreferrer">
             Profil LinkedIn

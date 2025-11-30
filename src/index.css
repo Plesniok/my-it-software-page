@@ -30,6 +30,7 @@ body {
   min-height: 100vh;
   background: linear-gradient(135deg, #0f0f12 0%, #16171c 60%, #0f1014 100%);
   position: relative;
+  overflow-x: hidden;
 }
 
 body::before,
