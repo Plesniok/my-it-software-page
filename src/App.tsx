@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import './App.css'
 
 const services = [
@@ -54,7 +55,43 @@ const steps = [
   },
 ]
 
+function useRevealOnScroll() {
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (!elements.length) return
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const revealImmediately = () => elements.forEach((el) => el.classList.add('is-visible'))
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      revealImmediately()
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement
+            const delayStep = Number(el.dataset.revealDelay || 0)
+            if (!Number.isNaN(delayStep) && !el.style.animationDelay) {
+              el.style.animationDelay = `${delayStep * 70}ms`
+            }
+            el.classList.add('is-visible')
+            observer.unobserve(el)
+          }
+        })
+      },
+      { threshold: 0.02, rootMargin: '0px 0px -5% 0px' },
+    )
+
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+}
+
 function App() {
+  useRevealOnScroll()
   return (
     <div className="page">
       <div className="background-texture" />
@@ -71,7 +108,7 @@ function App() {
       </div>
 
       <div className="content">
-        <nav className="topbar glass">
+        <nav className="topbar glass" data-reveal>
           <div className="brand">
             <img
               src="/myit-horizontal-white.png"
@@ -93,7 +130,7 @@ function App() {
 
       <header className="hero">
         <div className="hero__grid">
-          <div className="hero__content">
+          <div className="hero__content" data-reveal>
             <h1>
               Tworzę oprogramowanie, które realnie usprawnia biznes i zostaje z
               Tobą na lata.
@@ -112,22 +149,22 @@ function App() {
               </a>
             </div>
             <div className="hero__meta">
-              <div className="meta glass">
+              <div className="meta glass" data-reveal data-reveal-delay="1">
                 <span className="meta__label">Specjalizacja</span>
                 <span className="meta__value">Backend • Integracje • Aplikacje web/mobile/desktop • Automatyzacja</span>
               </div>
-              <div className="meta glass">
+              <div className="meta glass" data-reveal data-reveal-delay="2">
                 <span className="meta__label">Styl pracy</span>
                 <span className="meta__value">iteracyjnie • transparentnie • czysty kod</span>
               </div>
-              <div className="meta glass">
+              <div className="meta glass" data-reveal data-reveal-delay="3">
                 <span className="meta__label">Skalowanie</span>
                 <span className="meta__value">W razie potrzeby projektu dołączam sprawdzonych specjalistów z branży</span>
               </div>
             </div>
           </div>
 
-          <div className="hero__aside glass">
+          <div className="hero__aside glass" data-reveal data-reveal-delay="1">
             <div className="badge">3+ lat / 20+ projektów</div>
             <h3>Twoja przewaga</h3>
             <p>
@@ -143,7 +180,7 @@ function App() {
         </div>
       </header>
 
-      <section className="ribbon glass" id="oferta">
+      <section className="ribbon glass" id="oferta" data-reveal data-reveal-delay="1">
         <div>
           <div className="ribbon__label">Wartość</div>
           <div className="ribbon__value">
@@ -166,7 +203,7 @@ function App() {
       </section>
 
       <section className="section" aria-labelledby="services-title">
-        <div className="section__header">
+        <div className="section__header" data-reveal>
           <div className="section__eyebrow">Oferta</div>
           <h2 id="services-title">Co robi MyIT Software</h2>
           <p>
@@ -175,8 +212,13 @@ function App() {
           </p>
         </div>
         <div className="grid grid--services">
-          {services.map((service) => (
-            <article key={service.title} className="glass card service-card">
+          {services.map((service, index) => (
+            <article
+              key={service.title}
+              className="glass card service-card"
+              data-reveal
+              data-reveal-delay={`${index + 1}`}
+            >
               <div className="service-card__head">
                 <div className="card__title">{service.title}</div>
               </div>
@@ -192,7 +234,7 @@ function App() {
       </section>
 
       <section className="section" aria-labelledby="projects-title">
-        <div className="section__header">
+        <div className="section__header" data-reveal>
           <div className="section__eyebrow">Doświadczenia</div>
           <h2 id="projects-title">Przykładowe realizacje</h2>
           <p>
@@ -200,8 +242,13 @@ function App() {
           </p>
         </div>
         <div className="grid grid--projects">
-          {projects.map((project) => (
-            <article key={project.title} className="glass card project-card">
+          {projects.map((project, index) => (
+            <article
+              key={project.title}
+              className="glass card project-card"
+              data-reveal
+              data-reveal-delay={`${index + 1}`}
+            >
               <div className="project-card__label">{project.label}</div>
               <div>
                 <div className="project-card__title">{project.title}</div>
@@ -213,7 +260,7 @@ function App() {
       </section>
 
       <section className="section" aria-labelledby="process-title">
-        <div className="section__header">
+        <div className="section__header" data-reveal>
           <div className="section__eyebrow">Sposób pracy</div>
           <h2 id="process-title">Przejrzysty proces</h2>
           <p>
@@ -221,8 +268,13 @@ function App() {
           </p>
         </div>
         <div className="grid grid--steps">
-          {steps.map((step) => (
-            <article key={step.title} className="glass card step-card">
+          {steps.map((step, index) => (
+            <article
+              key={step.title}
+              className="glass card step-card"
+              data-reveal
+              data-reveal-delay={`${index + 1}`}
+            >
               <div className="step-card__dot" aria-hidden="true" />
               <div>
                 <div className="card__title">{step.title}</div>
@@ -233,7 +285,7 @@ function App() {
         </div>
       </section>
 
-      <section className="cta glass" id="kontakt">
+      <section className="cta glass" id="kontakt" data-reveal data-reveal-delay="1">
         <div>
           <div className="cta__label">Kontakt</div>
           <h3>Porozmawiajmy o Twoim projekcie</h3>
