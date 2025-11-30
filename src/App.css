@@ -1,3 +1,90 @@
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 10px 25px rgba(141, 227, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(141, 227, 255, 0.4);
+  }
+  100% {
+    box-shadow: 0 10px 25px rgba(141, 227, 255, 0.25);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(2px);
+  will-change: opacity, transform, filter;
+  transition: opacity 0.2s ease;
+}
+
+[data-reveal].is-visible {
+  animation: revealUp 0.72s cubic-bezier(0.24, 0.8, 0.38, 1) forwards;
+}
+
+[data-reveal][data-reveal-delay='1'].is-visible {
+  animation-delay: 0.08s;
+}
+
+[data-reveal][data-reveal-delay='2'].is-visible {
+  animation-delay: 0.16s;
+}
+
+[data-reveal][data-reveal-delay='3'].is-visible {
+  animation-delay: 0.24s;
+}
+
+[data-reveal][data-reveal-delay='4'].is-visible {
+  animation-delay: 0.32s;
+}
+
 .page {
   position: relative;
   display: flex;
@@ -37,6 +124,7 @@
   filter: blur(18px);
   opacity: 0.78;
   mix-blend-mode: screen;
+  animation: floatSlow 16s ease-in-out infinite;
 }
 
 .orb--one {
@@ -53,6 +141,8 @@
   top: 18%;
   right: 10%;
   background: radial-gradient(circle, rgba(151, 229, 255, 0.6), rgba(156, 126, 255, 0.12));
+  animation-duration: 18s;
+  animation-delay: -3s;
 }
 
 .orb--three {
@@ -61,6 +151,7 @@
   bottom: -4%;
   left: 8%;
   background: radial-gradient(circle, rgba(131, 214, 255, 0.6), rgba(136, 108, 255, 0.12));
+  animation-duration: 20s;
 }
 
 .orb--four {
@@ -69,6 +160,8 @@
   bottom: 6%;
   right: -6%;
   background: radial-gradient(circle, rgba(150, 220, 255, 0.58), rgba(150, 120, 255, 0.12));
+  animation-duration: 18s;
+  animation-delay: -6s;
 }
 
 .orb--five {
@@ -77,6 +170,8 @@
   top: 50%;
   right: 26%;
   background: radial-gradient(circle, rgba(140, 210, 255, 0.58), rgba(150, 110, 255, 0.1));
+  animation-duration: 16s;
+  animation-delay: -2s;
 }
 
 .orb--six {
@@ -85,6 +180,7 @@
   top: 8%;
   right: 42%;
   background: radial-gradient(circle, rgba(165, 235, 255, 0.64), rgba(160, 130, 255, 0.12));
+  animation-duration: 22s;
 }
 
 .orb--seven {
@@ -93,6 +189,8 @@
   bottom: 18%;
   left: 62%;
   background: radial-gradient(circle, rgba(150, 230, 255, 0.6), rgba(150, 118, 255, 0.12));
+  animation-duration: 19s;
+  animation-delay: -4s;
 }
 
 .glass {
@@ -606,7 +704,21 @@
     grid-template-columns: 1fr;
   }
 
-  .step-card {
+.step-card {
     grid-template-columns: 1fr;
+  }
+}
+
+.button--primary {
+  animation: glowPulse 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
