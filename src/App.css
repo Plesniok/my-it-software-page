@@ -1,7 +1,3 @@
-div {
-  overflow-x: hidden;
-}
-
 .page {
   position: relative;
   display: flex;
@@ -13,7 +9,7 @@ div {
 
 .content {
   /* position: relative; */
-  padding: 48px clamp(20px, 4vw, 84px) 80px;
+  padding: 20px clamp(20px, 4vw, 84px) 20px;
   z-index: 1;
   max-width: 1400px;
 }
@@ -112,10 +108,12 @@ div {
   z-index: 12;
   display: flex;
   align-items: center;
-     padding: 14px 18px;
+  padding: 14px 18px;
   border-radius: 14px;
   margin-bottom: 30px;
   gap: 14px;
+  flex-wrap: wrap;
+  row-gap: 10px;
 }
 
 .brand {
@@ -146,6 +144,8 @@ div {
   align-items: center;
   gap: 14px;
   margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 
@@ -158,6 +158,7 @@ div {
   color: var(--text-strong);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 
@@ -541,6 +542,14 @@ div {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.cta__actions .button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 920px) {
