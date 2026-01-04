@@ -295,8 +295,8 @@ function App() {
           </p>
         </div>
         <div className="cta__actions">
-          <a className="button button--primary" href="mailto:kontakt@myitsoftware.net">
-            kontakt@myitsoftware.net
+          <a className="button button--primary" href="mailto:damian.lesniok@myitsoftware.net">
+            damian.lesniok@myitsoftware.net
           </a>
           <a className="button button--ghost" href="https://www.linkedin.com/in/damian-le%C5%9Bniok-477b5a232/" target="_blank" rel="noreferrer">
             Profil LinkedIn
