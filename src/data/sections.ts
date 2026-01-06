@@ -15,6 +15,13 @@ export type Step = {
   text: string
 }
 
+export type Demo = {
+  slug: string
+  title: string
+  description: string
+  tech: string[]
+}
+
 export const services: Service[] = [
   {
     title: 'Aplikacje web/desktop/mobile',
@@ -66,5 +73,29 @@ export const steps: Step[] = [
   {
     title: 'Stabilizacja',
     text: 'Automatyczne testy, monitoring i dokumentacja, aby produkt był gotowy na dalszy rozwój.',
+  },
+]
+
+export const demos: Demo[] = [
+  {
+    slug: 'my-music',
+    title: 'My Music — chat dla zespołu',
+    description:
+      'AI chat muzyczny, który proponuje utwory i playlisty ze Spotify, z pastelowym różowo-czarnym motywem i widokiem pełnoekranowym.',
+    tech: ['React', 'AI chat', 'Spotify API', 'UX pastel pink', 'Realtime'],
+  },
+  {
+    slug: 'dashboard-iot',
+    title: 'Dashboard IoT z alertami',
+    description:
+      'Real-time dane ze stacji, mapy i alerty push. Projekt zoptymalizowany pod słabsze urządzenia i duże wolumeny danych.',
+    tech: ['WebSockets', 'Leaflet', 'Redis', 'Web Workers', 'Design system'],
+  },
+  {
+    slug: 'portal-self-service',
+    title: 'Portal self-service',
+    description:
+      'Obsługa zgłoszeń, statusów SLA i płatności. Wieloetapowe formularze, walidacja po stronie klienta i serwera.',
+    tech: ['React Hook Form', 'FastAPI', 'Stripe', 'CI/CD', 'E2E Playwright'],
   },
 ]
