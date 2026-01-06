@@ -13,10 +13,10 @@ import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 function App() {
   useRevealOnScroll()
   return (
-    <div className="page">
+    <div className="relative flex min-h-screen justify-center text-[#d9d9d9]">
       <BackgroundLayers />
 
-      <div className="content">
+      <div className="relative z-10 w-full max-w-[1400px] px-5 pb-12 pt-6 sm:px-7 lg:px-12">
         <Topbar />
         <Hero />
         <Ribbon />

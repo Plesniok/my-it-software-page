@@ -1,72 +1,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-:root {
-  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  font-weight: 400;
-  color: #e6e6e6;
-  background-color: #0f0f12;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  --text-primary: #d9d9d9;
-  --text-secondary: #9c9c9c;
-  --text-strong: #f0f0f0;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f12 0%, #16171c 60%, #0f1014 100%);
-  position: relative;
-  overflow-x: hidden;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  filter: blur(45px);
-  opacity: 0.65;
-  pointer-events: none;
-  z-index: -3;
-}
+  body {
+    font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    @apply m-0 min-h-screen bg-[#0f0f12] text-slate-100 antialiased overflow-x-hidden;
+  }
 
-body::before {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 60%);
-  top: -60px;
-  left: -80px;
-}
+  #root {
+    @apply min-h-screen;
+  }
 
-body::after {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 60%);
-  bottom: -10px;
-  right: -40px;
-}
+  a {
+    @apply text-inherit no-underline;
+  }
 
-#root {
-  min-height: 100vh;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-p {
-  color: var(--text-secondary);
+  p {
+    @apply text-slate-400;
+  }
 }
