@@ -137,7 +137,7 @@ function App() {
             </h1>
             <p className="hero__lead">
               Od 2022 rozwijam oprogramowanie w firmie produktowej (frontend/backend/devops),
-              a od tego roku zacząłem uczestniczyć w projektach jako niezależny developer. Zawsze
+              a od 2024 roku zacząłem uczestniczyć w projektach jako niezależny developer. Zawsze
               stawiam na czysty kod, profesjonalne podejście, automatyzację i transparentną współpracę.
             </p>
             <div className="hero__actions">
